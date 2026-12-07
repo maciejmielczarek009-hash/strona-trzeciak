@@ -571,6 +571,20 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 .q-av{width:48px!important;height:48px!important;font-size:16px!important}
 .q-mark{width:30px!important;height:22px!important}
 
+/* Rekomendacje: dwa pasy przewijane w przeciwne strony (wzór Magic UI Marquee), pauza na hover, fokus i przycisk */
+.qgrid{display:block!important;overflow:visible!important;padding:0!important;margin-top:48px}
+.qmq{position:relative;display:grid;gap:var(--gap)}
+.qrow{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.qtrack{display:flex;align-items:flex-start;width:max-content;animation:qscroll var(--qs,80s) linear infinite}
+.qrow--rev .qtrack{animation-direction:reverse;--qs:95s}
+.qtrack .qcard{margin-right:var(--gap)!important}
+.qmq:hover .qtrack,.qmq:focus-within .qtrack,.qmq.paused .qtrack,.qmq:has(.qcard.open) .qtrack{animation-play-state:paused}
+@keyframes qscroll{to{transform:translateX(-50%)}}
+.q-pause{position:absolute;right:0;top:-44px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--navy);display:grid;place-items:center;cursor:pointer}
+.q-pause svg{width:16px;height:16px;fill:currentColor}
+.q-pause .i-play{display:none}.qmq.paused .q-pause .i-play{display:block}.qmq.paused .q-pause .i-pause{display:none}
+@media (prefers-reduced-motion:reduce){.qtrack{animation:none}.qrow{overflow-x:auto}.q-pause{display:none}}
+
 /* ==========================================================================
    Podstrony trzeciak.pl
    Komponenty przeniesione do czystego CSS/JS (bez Reacta), wzorowane na:
