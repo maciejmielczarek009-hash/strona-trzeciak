@@ -549,6 +549,19 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 
 /* Odstęp między kolorowymi blokami (kontakt, stopka) */
 .foot{margin-top:calc(var(--gap) * 2.5)}
+.qgrid{display:block;columns:3;column-gap:var(--gap)}
+.qcard{break-inside:avoid;margin-bottom:var(--gap)!important}
+.qcard:nth-child(2){background:#fff!important;color:var(--navy)!important}
+.qcard:nth-child(2) figcaption span{color:var(--muted)!important}
+.qcard:nth-child(4){background:var(--navy)!important;color:#fff!important}
+.qcard:nth-child(4) .q-who span{color:var(--on-navy)!important}
+.qcard blockquote{font:500 clamp(16px,1.25vw,18px)/1.5 var(--text)!important;letter-spacing:0!important}
+.qcard figcaption{display:flex!important;align-items:center;gap:14px}
+.q-av{flex:none;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--tint);color:var(--navy);font:800 18px/1 var(--head)}
+.qcard:nth-child(4) .q-av{background:rgba(255,255,255,.12);color:#fff}
+.q-who{display:grid;gap:2px}
+.qcard figcaption .q-who{color:inherit;font-size:inherit}.qcard figcaption .q-who span{font-size:15px;color:var(--muted)}.qcard:nth-child(4) figcaption .q-who span{color:var(--on-navy)}
+@media (max-width:1023px){.qgrid{columns:2}}@media (max-width:659px){.qgrid{columns:1}}
 
 /* ==========================================================================
    Podstrony trzeciak.pl
