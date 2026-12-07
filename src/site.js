@@ -124,3 +124,9 @@
   addEventListener('resize', onScroll);
   onScroll();
 })();
+
+/* E-book: okno z informacją (natywny <dialog>, Esc i focus obsługuje przeglądarka) */
+document.querySelectorAll('[data-dialog]').forEach(b => b.addEventListener('click', () => {
+  const d = document.getElementById(b.dataset.dialog); if (d && d.showModal) d.showModal();
+}));
+document.querySelectorAll('dialog.dlg').forEach(d => d.addEventListener('click', ev => { if (ev.target === d) d.close(); }));

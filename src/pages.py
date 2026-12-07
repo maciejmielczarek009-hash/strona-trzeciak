@@ -25,14 +25,17 @@ def build(g):
     educ = ''.join(f'<article class="mcard{" mcard--navy" if i == 3 else ""} b-third" data-reveal style="--d:{i}">{iclg("cap")}<span class="num">{y}</span><h3>{s}</h3><p><strong>{d}</strong>{". " + n if n else ""}</p></article>'
                    for i, (s, d, y, n) in enumerate(edu))
     educ = educ.replace('b-third" data-reveal style="--d:3"', 'b-full" data-reveal style="--d:3"')
+    DL = ic('download') if 'download' in g['ICONS'] else ARROW
+    DOSSIERS = ''.join(f'<a class="dl-card" href="/pliki/sergiusz-trzeciak-dossier-{f}.docx" download data-reveal style="--d:{i}"><span class="dl-n">{n}</span><h3>{t}</h3><p>{d}</p><span class="dl-meta">DOCX · {z} znaków</span><span class="dl-ic">{DL}</span></a>'
+                       for i, (f, n, t, d, z) in enumerate([('krotkie', 'S', 'Krótkie', 'Do zapowiedzi i programu wydarzenia.', '670'), ('srednie', 'M', 'Średnie', 'Do materiału prasowego i strony organizatora.', '1 550'), ('pelne', 'L', 'Pełne', 'Pełny biogram z wykształceniem i dorobkiem.', '2 350')]))
     body = f'''<section class="ph">
   <div class="container">
     {crumbs(('O mnie', None))}
     <div class="ph-grid">
       <div data-reveal>
         <h1>O mnie<span class="dot" aria-hidden="true"></span></h1>
-        <p class="ph-lead">Jestem konsultantem politycznym, prawnikiem i ekspertem od wizerunku publicznego, marketingu politycznego i PR. Szkoliłem i doradzałem premierom, głowom państw i liderom biznesu.</p>
-        <div class="ph-actions"><a class="btn btn--navy mag" href="/kontakt/">Umów konsultację</a><a class="btn btn--white" href="#media">Dla mediów</a></div>
+        <p class="ph-lead">Doradzam liderom polityki i biznesu w kampaniach, wizerunku publicznym i budowaniu marki osobistej. Od ponad 25 lat.</p>
+        <div class="ph-actions"><a class="btn btn--navy mag" href="/kontakt/">Umów konsultację</a><a class="btn btn--white" href="#dossier">Pobierz dossier</a></div>
       </div>
       <figure class="ph-media" data-reveal style="--d:2"><img src="/img/about.webp" width="900" height="1350" alt="Sergiusz Trzeciak w jasnej marynarce, oparty o drzewo w parku" fetchpriority="high"><figcaption class="ph-badge"><i aria-hidden="true"></i>Od ponad 25 lat w doradztwie</figcaption></figure>
     </div>
@@ -54,13 +57,27 @@ def build(g):
 
 <section class="sec" aria-labelledby="kim-h">
   <div class="container">
-    <div class="sec-intro"><h2 class="sec-title" id="kim-h" data-reveal>Co robię dziś<span class="dot" aria-hidden="true"></span></h2><p data-reveal>Moje szkolenia z marketingu politycznego, treningu medialnego, PR i personal brandingu przeszło kilkanaście tysięcy osób.</p></div>
-    <div class="bento">
-      <a class="mcard b-wide beam" href="/pracuj-ze-mna/marketing-polityczny/" data-reveal>{iclg('vote')}<h3>Doradztwo polityczne</h3><p>Od ponad 25 lat doradzam partiom, sztabom wyborczym i kandydatom, w kraju i za granicą.</p><span class="link">Marketing polityczny {ARROW}</span></a>
-      <a class="mcard mcard--navy b-narrow" href="/ksiazki/" data-reveal style="--d:1">{iclg('book')}<h3>14 książek</h3><p>Po polsku i angielsku: personal branding, kampanie, analiza polityczna.</p><span class="link">Książki {ARROW}</span></a>
-      <a class="mcard b-narrow" href="/pracuj-ze-mna/personal-branding/" data-reveal style="--d:2">{iclg('user')}<h3>Marka osobista</h3><p>Programy dla menedżerów, ekspertów i zespołów.</p><span class="link">Personal branding {ARROW}</span></a>
-      <article class="mcard b-wide" data-reveal style="--d:3">{iclg('users')}<h3>Trzeciak|Chmal i Polski Instytut Liderów</h3><p>Współtworzę firmę doradztwa strategicznego w public affairs. Jestem fundatorem Polskiego Instytutu Liderów, który szkoli i wspiera młodych liderów.</p></article>
+    <div class="bio">
+      <h2 class="sec-title" id="kim-h" data-reveal>Kim jestem<span class="dot" aria-hidden="true"></span></h2>
+      <div class="prose" data-reveal style="--d:1">
+        <p class="lead">Jestem konsultantem politycznym, prawnikiem i ekspertem od wizerunku publicznego, marketingu politycznego i public relations. Szkoliłem i doradzałem premierom, głowom państw i liderom polskiego biznesu.</p>
+        <h3>Doradztwo i szkolenia</h3>
+        <p>Od blisko 25 lat doradzam partiom politycznym, sztabom wyborczym i kandydatom. Moje szkolenia z marketingu politycznego, treningu medialnego, PR i marki osobistej przeszło kilkanaście tysięcy osób, w tym 300 parlamentarzystów i tysiąc wójtów, burmistrzów i prezydentów miast.</p>
+        <p>Jako konsultant i trener OBWE przeszkoliłem ponad 300 liderów politycznych w Europie, Azji i Afryce Północnej. Doradzam też firmom i osobom publicznym w budowaniu marki osobistej i wizerunku, zajmuję się komunikacją strategiczną i public affairs. Komentowałem dla ponad 150 mediów.</p>
+        <h3>Nauka i dydaktyka</h3>
+        <p>Studiowałem prawo na UAM w Poznaniu i w Central European University w Budapeszcie. Byłem stypendystą British Council w St Antony's College w Oksfordzie, a doktorat ze stosunków międzynarodowych obroniłem w London School of Economics, gdzie prowadziłem zajęcia.</p>
+        <p>Jestem absolwentem i wykładowcą Szkoły Liderów, uczę personal brandingu w programie DBA w Instytucie Nauk Ekonomicznych PAN. Wcześniej wykładałem marketing polityczny w Collegium Civitas i personal branding w programach Executive MBA. W latach 2006-2008 byłem prezesem Instytutu Sobieskiego.</p>
+        <h3>Książki i firmy</h3>
+        <p>Napisałem 14 książek, m.in. <a href="/ksiazki/drzewo-kampanii-wyborczej-2-0/">Drzewo kampanii wyborczej 2.0</a>, Kampanię wyborczą w internecie, PR w NGO i <a href="/ksiazki/mapa-kariery/">Mapę kariery</a>. Jestem współzałożycielem firmy Trzeciak|Chmal i fundatorem Polskiego Instytutu Liderów.</p>
+      </div>
     </div>
+  </div>
+</section>
+
+<section class="sec" id="dossier" aria-labelledby="dos-h">
+  <div class="container">
+    <div class="sec-intro"><h2 class="sec-title" id="dos-h" data-reveal>Dossier do pobrania<span class="dot" aria-hidden="true"></span></h2><p data-reveal>Gotowy biogram do zapowiedzi, programu konferencji albo materiału prasowego. Wybierz długość i pobierz plik Word.</p></div>
+    <div class="dl">{DOSSIERS}</div>
   </div>
 </section>
 
@@ -89,7 +106,7 @@ def build(g):
       <article class="mcard b-third" data-reveal>{iclg('news')}<h3>Bieżąca polityka</h3><p>Analiza wydarzeń i strategii partii.</p></article>
       <article class="mcard b-third" data-reveal style="--d:1">{iclg('vote')}<h3>Marketing polityczny</h3><p>Kampanie, hasła, debaty i wizerunek kandydatów.</p></article>
       <article class="mcard b-third" data-reveal style="--d:2">{iclg('user')}<h3>Marka osobista</h3><p>Wizerunek publiczny liderów i osób publicznych.</p></article>
-      <article class="mcard mcard--navy b-full" data-reveal style="--d:3"><h3>Materiały dla mediów</h3><p>Dossier w trzech długościach i zestaw zdjęć prasowych. Napisz, a wyślę je od razu. Nie zawsze odbieram telefon, ale oddzwaniam i odpowiadam na każdy e-mail.</p><a class="link" href="/kontakt/?forma=inne">Poproś o dossier {ARROW}</a></article>
+      <article class="mcard mcard--navy b-full" data-reveal style="--d:3"><h3>Materiały dla mediów</h3><p>Dossier w trzech długościach pobierzesz od razu. Zdjęcia prasowe wyślę na prośbę. Nie zawsze odbieram telefon, ale oddzwaniam i odpowiadam na każdy e-mail.</p><a class="link" href="#dossier">Pobierz dossier {ARROW}</a></article>
     </div>
   </div>
 </section>
@@ -176,7 +193,7 @@ def build(g):
              ('user', 'Szkolenia osobiste dla samorządowców', 'Jak budować markę osobistą i promować miasto lub region, który reprezentujesz.', 'szkolenie'),
              ('vote', 'Doradztwo w kampanii', 'Kampania zaczyna się długo przed ogłoszeniem wyborów. Przygotujemy plan i będziemy się go trzymać.', 'doradztwo')],
             [('Diagnoza', 'Analizujemy elektorat, konkurencję i czynniki, które wpłyną na wynik.'), ('Plan kampanii', 'Cele, temat, hasło, kalendarz i budżet, czyli Drzewo kampanii.'), ('Kampania', 'Szkolę sztab i wspieram Cię doradczo aż do dnia wyborów.')],
-            ('drzewo', 'Drzewo kampanii wyborczej 2.0', 'Jak wygrać wybory: autorska koncepcja kampanii, zaktualizowana o zmiany w kampaniach internetowych.', '/ksiazki/#drzewo-kampanii-wyborczej-2-0'),
+            ('drzewo', 'Drzewo kampanii wyborczej 2.0', 'Jak wygrać wybory: autorska koncepcja kampanii, zaktualizowana o zmiany w kampaniach internetowych.', '/ksiazki/drzewo-kampanii-wyborczej-2-0/'),
             'doradztwo', 'Wygraj wybory', 'Kampania zaczyna się dużo wcześniej, niż myślisz. Porozmawiajmy, zanim ruszy konkurencja.')
 
     # ================= KSIĄŻKI =================
@@ -194,19 +211,21 @@ def build(g):
         ('jak-wygrac-wybory-samorzadowe', None, 'Jak wygrać wybory samorządowe', 'Poradnik dla sztabów i kandydatów na radnych.', 'more'),
         ('strategie-kampanii-wyborczej', 'cov_strategie', 'Strategie kampanii wyborczej', 'Dlaczego każda kampania potrzebuje strategii.', 'more'),
     ]
-    SHOP = 'https://sklep.trzeciak.pl'
+    # Bez sklepu: link ma tylko tytuł do pobrania za darmo, reszta to opis (księgarnie dopiszemy po weryfikacji)
     shelf = ''
     for i, (bid, img, t, d, kind) in enumerate(books):
-        label = {'buy': 'Kup książkę', 'free': 'Pobierz za darmo', 'more': 'Zobacz więcej'}[kind]
-        href = SHOP if kind != 'free' else '/kontakt/?forma=inne'
-        shelf += f'<a class="bcard" id="{bid}" href="{href}" data-reveal style="--d:{i % 4}">{book(img, t, "Okładka: " + t, red=(i % 2 == 1))}<h3>{t}</h3><p>{d}</p><span class="bc-cta{" bc-free" if kind == "free" else ""}">{label} {ARROW}</span></a>'
+        inner = f'{book(img, t, "Okładka: " + t, red=(i % 2 == 1))}<h3>{t}</h3><p>{d}</p>'
+        if kind == 'free':
+            shelf += f'<a class="bcard" id="{bid}" href="/kontakt/?forma=inne" data-reveal style="--d:{i % 4}">{inner}<span class="bc-cta bc-free">Poproś o darmowy PDF {ARROW}</span></a>'
+        else:
+            shelf += f'<article class="bcard" id="{bid}" data-reveal style="--d:{i % 4}">{inner}</article>'
     body = f'''<section class="ph">
   <div class="container">
     {crumbs(('Książki', None))}
     <div data-reveal>
       <h1>Książki<span class="dot" aria-hidden="true"></span></h1>
       <p class="ph-lead">Napisałem 14 książek po polsku i angielsku: o personal brandingu, kampaniach wyborczych, karierze i analizie politycznej.</p>
-      <div class="ph-actions"><a class="btn btn--red mag" href="{SHOP}">Przejdź do sklepu</a><a class="btn btn--white" href="#wszystkie">Wszystkie tytuły</a></div>
+      <div class="ph-actions"><a class="btn btn--red mag" href="/ksiazki/drzewo-kampanii-wyborczej-2-0/">Drzewo kampanii 2.0</a><a class="btn btn--white" href="/ksiazki/mapa-kariery/">Mapa kariery</a></div>
     </div>
   </div>
 </section>
@@ -215,12 +234,12 @@ def build(g):
   <div class="container">
     <div class="feat">
       <article class="feat-card feat-card--navy" id="drzewo-kampanii-wyborczej-2-0" data-reveal>
-        <a href="{SHOP}" aria-label="Kup: Drzewo kampanii wyborczej 2.0">{book('drzewo', '', 'Okładka: Drzewo kampanii wyborczej 2.0')}</a>
-        <div><h3>Drzewo kampanii wyborczej 2.0</h3><p>Jak wygrać wybory. Nowe wydanie autorskiej koncepcji kampanii, uzupełnione o zmiany w kampaniach internetowych.</p><a class="btn btn--white mag" href="{SHOP}">Kup książkę</a></div>
+        <a href="/ksiazki/drzewo-kampanii-wyborczej-2-0/" aria-label="Drzewo kampanii wyborczej 2.0: opis książki">{book('drzewo', '', 'Okładka: Drzewo kampanii wyborczej 2.0')}</a>
+        <div><h3>Drzewo kampanii wyborczej 2.0</h3><p>Jak wygrać wybory. Nowe wydanie autorskiej koncepcji kampanii, uzupełnione o zmiany w kampaniach internetowych.</p><a class="btn btn--white mag" href="/ksiazki/drzewo-kampanii-wyborczej-2-0/">Poznaj książkę</a></div>
       </article>
       <article class="feat-card beam" id="mapa-kariery" data-reveal style="--d:1">
-        <a href="{SHOP}" aria-label="Kup: Mapa kariery">{book('mapa', '', 'Okładka: Mapa kariery')}</a>
-        <div><h3>Mapa kariery. Wystartuj, przyspiesz, zmień</h3><p>Podręcznik i planer do uzupełnienia, który pomaga zaplanować zmiany w rozwoju zawodowym i osobistym.</p><a class="btn btn--navy mag" href="{SHOP}">Kup zestaw</a></div>
+        <a href="/ksiazki/mapa-kariery/" aria-label="Mapa kariery: opis zestawu">{book('mapa', '', 'Okładka: Mapa kariery')}</a>
+        <div><h3>Mapa kariery. Wystartuj, przyspiesz, zmień</h3><p>Podręcznik i planer do uzupełnienia, który pomaga zaplanować zmiany w rozwoju zawodowym i osobistym.</p><a class="btn btn--navy mag" href="/ksiazki/mapa-kariery/">Poznaj zestaw</a></div>
       </article>
     </div>
   </div>
@@ -230,7 +249,7 @@ def build(g):
 
 <section class="sec" id="wszystkie" aria-labelledby="all-h">
   <div class="container">
-    <div class="sec-intro"><h2 class="sec-title" id="all-h" data-reveal>Wszystkie tytuły<span class="dot" aria-hidden="true"></span></h2><p data-reveal>Najedź na okładkę. Książki kupisz w sklepie, a część tytułów jest dostępna tylko w bibliotekach i antykwariatach.</p></div>
+    <div class="sec-intro"><h2 class="sec-title" id="all-h" data-reveal>Wszystkie tytuły<span class="dot" aria-hidden="true"></span></h2><p data-reveal>Najedź na okładkę. Starsze tytuły znajdziesz w bibliotekach i antykwariatach, a PR w NGO udostępniam za darmo.</p></div>
     <div class="shelf">{shelf}</div>
   </div>
 </section>
@@ -387,3 +406,6 @@ def build(g):
   </div>
 </section>'''
     page('/kontakt/', 'Kontakt: dr Sergiusz Trzeciak, biuro Warszawa', 'Kontakt z dr. Sergiuszem Trzeciakiem: biuro@trzeciak.pl, +48 22 20 35 965, ul. Nowy Świat 61/1, Warszawa.', body)
+
+    from books import build_books
+    build_books(g)

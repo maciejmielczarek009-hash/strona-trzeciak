@@ -43,6 +43,7 @@ ICONS = {
   'cap': '<path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>',
   'pause': '<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>',
   'play': '<path d="m6 3 14 9-14 9V3z"/>',
+  'download': '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/>',
 }
 def ic(n, cls='icon'): return f'<svg class="{cls}" viewBox="0 0 24 24" aria-hidden="true">{ICONS[n]}</svg>'
 def iclg(n): return f'<span class="icon-lg">{ic(n)}</span>'
@@ -75,7 +76,7 @@ SUB = [('Personal branding', '/pracuj-ze-mna/personal-branding/', 'Marka osobist
 
 def header(cur):
     def item(n, h, drawer=False):
-        a = ' aria-current="page"' if h == cur or (n == 'Pracuj ze mną' and cur.startswith('/pracuj-ze-mna/')) else ''
+        a = ' aria-current="page"' if h == cur or (h == '/ksiazki/' and cur.startswith(h)) or (n == 'Pracuj ze mną' and cur.startswith('/pracuj-ze-mna/')) else ''
         if n == 'Pracuj ze mną':
             if drawer:
                 return f'<a href="{h}"{a}>{n}</a>' + ''.join(f'<a class="drawer-sub" href="{sh}">{sn}</a>' for sn, sh, _ in SUB)
