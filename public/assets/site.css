@@ -585,6 +585,37 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 .q-pause .i-play{display:none}.qmq.paused .q-pause .i-play{display:block}.qmq.paused .q-pause .i-pause{display:none}
 @media (prefers-reduced-motion:reduce){.qtrack{animation:none}.qrow{overflow-x:auto}.q-pause{display:none}}
 
+/* Rekomendacje: duży cytat + lista osób (wzór „Animated Testimonials”), autozmiana z paskiem postępu */
+.qs{position:relative;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:var(--gap);margin-top:48px;align-items:stretch}
+.qs-stage{position:relative;padding:clamp(28px,4vw,56px);border-radius:var(--r-xl);background:#fff;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:22px}
+.qs-stage .q-mark{width:56px!important;height:42px!important;flex:none}
+.qs-panels{display:grid}
+.qs-q{grid-area:1/1;margin:0;display:flex;flex-direction:column;gap:26px;opacity:0;transform:translateY(14px);transition:opacity .5s,transform .6s var(--ease,ease)}
+.qs-q[hidden]{display:flex;visibility:hidden}
+.qs-q.is-active{opacity:1;transform:none;visibility:visible}
+.qs-q blockquote{margin:0;font:600 clamp(19px,1.7vw,25px)/1.4 var(--text);letter-spacing:-.01em}
+.qs-q figcaption strong{display:block;font:700 20px/1.2 var(--head)}
+.qs-q figcaption span{color:var(--muted)}
+.qs-tabs{display:grid;gap:8px;align-content:start}
+.qs-tab{position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:20px;border:1px solid var(--line);background:#fff;color:var(--navy);text-align:left;cursor:pointer;font:inherit;transition:background .3s,color .3s,border-color .3s}
+.qs-tab:hover{border-color:var(--navy)}
+.qs-tab.is-active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.qs-tab .q-av{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--tint);color:var(--navy);font:800 15px/1 var(--head)}
+.qs-tab.is-active .q-av{background:rgba(255,255,255,.14);color:#fff}
+.qs-who{display:grid;gap:1px;min-width:0}
+.qs-who strong{font:700 16px/1.2 var(--head)}
+.qs-who span{font-size:14px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qs-tab.is-active .qs-who span{color:var(--on-navy)}
+.qs-bar{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--red)}
+.qs-tab.is-active .qs-bar{animation:qsbar var(--qd,9s) linear forwards}
+.qs:hover .qs-bar,.qs:focus-within .qs-bar,.qs.paused .qs-bar{animation-play-state:paused}
+@keyframes qsbar{to{width:100%}}
+.q-pause{position:absolute;right:0;top:-52px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--navy);display:grid;place-items:center;cursor:pointer}
+.q-pause svg{width:16px;height:16px;fill:currentColor}
+.q-pause .i-play{display:none}.qs.paused .q-pause .i-play{display:block}.qs.paused .q-pause .i-pause{display:none}
+@media (max-width:899px){.qs{grid-template-columns:1fr}.qs-tabs{grid-auto-flow:column;grid-auto-columns:minmax(220px,70%);overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:6px}.qs-tab{scroll-snap-align:start}}
+@media (prefers-reduced-motion:reduce){.qs-q{transition:none}.qs-tab.is-active .qs-bar{animation:none;width:100%}.q-pause{display:none}}
+
 /* ==========================================================================
    Podstrony trzeciak.pl
    Komponenty przeniesione do czystego CSS/JS (bez Reacta), wzorowane na:
