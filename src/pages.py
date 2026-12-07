@@ -30,7 +30,6 @@ def build(g):
     {crumbs(('O mnie', None))}
     <div class="ph-grid">
       <div data-reveal>
-        <span class="eyebrow">dr Sergiusz Trzeciak</span>
         <h1>O mnie<span class="dot" aria-hidden="true"></span></h1>
         <p class="ph-lead">Jestem konsultantem politycznym, prawnikiem i ekspertem od wizerunku publicznego, marketingu politycznego i PR. Szkoliłem i doradzałem premierom, głowom państw i liderom biznesu.</p>
         <div class="ph-actions"><a class="btn btn--navy mag" href="/kontakt/">Umów konsultację</a><a class="btn btn--white" href="#media">Dla mediów</a></div>
@@ -96,8 +95,7 @@ def build(g):
 </section>
 
 <div style="height:var(--section)"></div>
-{cta('Porozmawiajmy', 'Opowiedz, z czym przychodzisz. Pierwsza rozmowa pomaga ustalić, jaka forma współpracy ma sens.')}
-<div style="height:var(--gap)"></div>'''
+{cta('Porozmawiajmy', 'Opowiedz, z czym przychodzisz. Pierwsza rozmowa pomaga ustalić, jaka forma współpracy ma sens.')}'''
     page('/o-mnie/', 'O mnie: dr Sergiusz Trzeciak, konsultant polityczny i ekspert wizerunku',
          'Konsultant polityczny, prawnik i ekspert wizerunku publicznego. Ponad 25 lat doradztwa, LSE, Oxford, 14 książek, komentarze w 150+ mediach.', body,
          ldjson({"@context": "https://schema.org", "@type": "Person", "name": "Sergiusz Trzeciak", "honorificPrefix": "dr", "jobTitle": "Konsultant polityczny", "alumniOf": ["London School of Economics", "University of Oxford", "Central European University", "Uniwersytet im. Adama Mickiewicza w Poznaniu"], "url": "https://trzeciak.pl/o-mnie/"}))
@@ -114,7 +112,6 @@ def build(g):
     {crumbs(('Pracuj ze mną', '/#wspolpraca'), (name, None))}
     <div class="ph-grid">
       <div data-reveal>
-        <span class="eyebrow">{eyebrow}</span>
         <h1>{name}<span class="dot" aria-hidden="true"></span></h1>
         <p class="ph-lead">{lead}</p>
         <div class="ph-actions"><a class="btn btn--navy mag" href="/kontakt/?forma={forma}">Umów konsultację</a><a class="btn btn--white" href="#oferta">Zobacz ofertę</a></div>
@@ -149,13 +146,12 @@ def build(g):
   <div class="container">
     <div class="feat"><article class="feat-card feat-card--navy" style="grid-column:1/-1" data-reveal>
       <a href="{bhref}" aria-label="{e(btitle)}">{book(bimg, btitle, 'Okładka: ' + btitle)}</a>
-      <div><span class="eyebrow" style="color:var(--on-navy)">Książka do tej usługi</span><h3 id="bk-h">{btitle}</h3><p>{bdesc}</p><a class="btn btn--white mag" href="{bhref}">Zobacz książkę</a></div>
+      <div><h3 id="bk-h">{btitle}</h3><p>{bdesc}</p><a class="btn btn--white mag" href="{bhref}">Zobacz książkę</a></div>
     </article></div>
   </div>
 </section>
 
-{cta(cta_t, cta_p, forma)}
-<div style="height:var(--gap)"></div>'''
+{cta(cta_t, cta_p, forma)}'''
         page(path, f'{name}: doradztwo i szkolenia, dr Sergiusz Trzeciak', lead, body,
              ldjson({"@context": "https://schema.org", "@type": "Service", "name": name, "provider": {"@type": "Person", "name": "Sergiusz Trzeciak"}, "areaServed": "PL", "url": "https://trzeciak.pl" + path}))
 
@@ -208,7 +204,6 @@ def build(g):
   <div class="container">
     {crumbs(('Książki', None))}
     <div data-reveal>
-      <span class="eyebrow">Ponad 80&nbsp;000 sprzedanych egzemplarzy</span>
       <h1>Książki<span class="dot" aria-hidden="true"></span></h1>
       <p class="ph-lead">Napisałem 14 książek po polsku i angielsku: o personal brandingu, kampaniach wyborczych, karierze i analizie politycznej.</p>
       <div class="ph-actions"><a class="btn btn--red mag" href="{SHOP}">Przejdź do sklepu</a><a class="btn btn--white" href="#wszystkie">Wszystkie tytuły</a></div>
@@ -221,11 +216,11 @@ def build(g):
     <div class="feat">
       <article class="feat-card feat-card--navy" id="drzewo-kampanii-wyborczej-2-0" data-reveal>
         <a href="{SHOP}" aria-label="Kup: Drzewo kampanii wyborczej 2.0">{book('drzewo', '', 'Okładka: Drzewo kampanii wyborczej 2.0')}</a>
-        <div><span class="eyebrow" style="color:var(--on-navy)">Kampanie wyborcze</span><h3>Drzewo kampanii wyborczej 2.0</h3><p>Jak wygrać wybory. Nowe wydanie autorskiej koncepcji kampanii, uzupełnione o zmiany w kampaniach internetowych.</p><a class="btn btn--white mag" href="{SHOP}">Kup książkę</a></div>
+        <div><h3>Drzewo kampanii wyborczej 2.0</h3><p>Jak wygrać wybory. Nowe wydanie autorskiej koncepcji kampanii, uzupełnione o zmiany w kampaniach internetowych.</p><a class="btn btn--white mag" href="{SHOP}">Kup książkę</a></div>
       </article>
       <article class="feat-card beam" id="mapa-kariery" data-reveal style="--d:1">
         <a href="{SHOP}" aria-label="Kup: Mapa kariery">{book('mapa', '', 'Okładka: Mapa kariery')}</a>
-        <div><span class="eyebrow">Kariera</span><h3>Mapa kariery. Wystartuj, przyspiesz, zmień</h3><p>Podręcznik i planer do uzupełnienia, który pomaga zaplanować zmiany w rozwoju zawodowym i osobistym.</p><a class="btn btn--navy mag" href="{SHOP}">Kup zestaw</a></div>
+        <div><h3>Mapa kariery. Wystartuj, przyspiesz, zmień</h3><p>Podręcznik i planer do uzupełnienia, który pomaga zaplanować zmiany w rozwoju zawodowym i osobistym.</p><a class="btn btn--navy mag" href="{SHOP}">Kup zestaw</a></div>
       </article>
     </div>
   </div>
@@ -240,8 +235,7 @@ def build(g):
   </div>
 </section>
 
-{cta('Książka to dopiero początek', 'Jeśli chcesz przełożyć wiedzę z książek na swoją kampanię albo markę, porozmawiajmy o doradztwie.', 'doradztwo')}
-<div style="height:var(--gap)"></div>'''
+{cta('Książka to dopiero początek', 'Jeśli chcesz przełożyć wiedzę z książek na swoją kampanię albo markę, porozmawiajmy o doradztwie.', 'doradztwo')}'''
     page('/ksiazki/', 'Książki: dr Sergiusz Trzeciak, 14 tytułów o kampaniach, wizerunku i karierze',
          '14 książek o personal brandingu, kampaniach wyborczych i karierze, sprzedanych w ponad 80 000 egzemplarzy. Drzewo kampanii wyborczej 2.0 i Mapa kariery.', body)
 
@@ -273,7 +267,6 @@ def build(g):
   <div class="container">
     {crumbs(('Artykuły', None))}
     <div data-reveal>
-      <span class="eyebrow">Garść wiedzy</span>
       <h1>Artykuły<span class="dot" aria-hidden="true"></span></h1>
       <p class="ph-lead">Poradniki o marketingu politycznym, marce osobistej i karierze. Praktycznie, na przykładach z kampanii i z pracy z liderami.</p>
     </div>
@@ -294,8 +287,7 @@ def build(g):
   <div class="container">
     <div class="sec-intro" style="margin:0"><h2 class="sec-title" id="nl-h" data-reveal>Nowe teksty prosto na skrzynkę<span class="dot" aria-hidden="true"></span></h2><div data-reveal><p>Wybierz temat: marketing polityczny, personal branding albo kariera.</p><p style="margin-top:24px"><a class="btn btn--white mag" href="#newsletter">Zapisz się na newsletter</a></p></div></div>
   </div>
-</section>
-<div style="height:var(--gap)"></div>'''
+</section>'''
     page('/artykuly/', 'Artykuły: marketing polityczny, personal branding, kariera. dr Sergiusz Trzeciak',
          'Poradniki dr. Sergiusza Trzeciaka o kampaniach wyborczych, marce osobistej i karierze.', body)
 
@@ -307,7 +299,6 @@ def build(g):
   <div class="container">
     {crumbs(('Artykuły', '/artykuly/'), ('Metoda SMART', None))}
     <div class="art-head" data-reveal>
-      <span class="eyebrow">Personal branding</span>
       <h1>Jak wyznaczyć cele? Metoda SMART<span class="dot" aria-hidden="true"></span></h1>
       <p class="art-meta"><span>dr Sergiusz Trzeciak</span><time datetime="2023-10-16">16 października 2023</time><span>3 min czytania</span></p>
     </div>
@@ -347,11 +338,10 @@ def build(g):
     <div class="sec-intro"><h2 class="sec-title" id="rel-h">Czytaj dalej<span class="dot" aria-hidden="true"></span></h2><p><a class="link" href="/artykuly/">Wszystkie artykuły {ARROW}</a></p></div>
     <div class="feat"><article class="feat-card" style="grid-column:1/-1;background:#fff">
       <a href="/ksiazki/#pr-w-ngo" aria-label="PR w NGO">{book('cov_prngo', '', 'Okładka: PR w NGO')}</a>
-      <div><span class="eyebrow">Fragment książki</span><h3>PR w NGO. Jak poprzez markę osobistą zbudować markę organizacji?</h3><p>Ten tekst pochodzi z książki, którą możesz pobrać za darmo.</p><a class="btn btn--navy mag" href="/ksiazki/#pr-w-ngo">Zobacz książkę</a></div>
+      <div><h3>PR w NGO. Jak poprzez markę osobistą zbudować markę organizacji?</h3><p>Ten tekst pochodzi z książki, którą możesz pobrać za darmo.</p><a class="btn btn--navy mag" href="/ksiazki/#pr-w-ngo">Zobacz książkę</a></div>
     </article></div>
   </div>
-</section>
-<div style="height:var(--gap)"></div>'''
+</section>'''
     page('/artykuly/jak-wyznaczyc-cele-metoda-smart/', 'Jak wyznaczyć cele? Metoda SMART. dr Sergiusz Trzeciak',
          'Jak wyznaczać cele, które da się osiągnąć: rodzaje celów, ambitne plany, lęk przed porażką i metoda SMART.', body,
          ldjson({"@context": "https://schema.org", "@type": "Article", "headline": "Jak wyznaczyć cele? Metoda SMART", "datePublished": "2023-10-16", "author": {"@type": "Person", "name": "Sergiusz Trzeciak"}}))
@@ -363,7 +353,6 @@ def build(g):
   <div class="container">
     {crumbs(('Kontakt', None))}
     <div data-reveal>
-      <span class="eyebrow">Biuro w Warszawie</span>
       <h1>Porozmawiajmy<span class="dot" aria-hidden="true"></span></h1>
       <p class="ph-lead">Napisz, z czym przychodzisz. Zaczynamy od rozmowy, a formę współpracy ustalamy potem.</p>
     </div>

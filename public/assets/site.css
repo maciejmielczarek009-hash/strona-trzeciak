@@ -496,6 +496,60 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 .drawer nav .drawer-sub{display:block;font:600 20px/1.2 var(--text);letter-spacing:-.01em;padding:6px 0 6px 20px;opacity:.85}
 .scard-links{display:flex;flex-wrap:wrap;gap:4px 24px}
 
+/* 07.12: „Pracuj ze mną” na jasnym tle (granat nie przechodzi w granat), więcej oddechu przed książkami */
+.work{--plate:var(--tint);--soft:var(--muted);--rule:var(--line);color:var(--navy)}
+.work .scard,.work .scard--tint{background:#fff;box-shadow:0 -8px 32px rgba(30,43,77,.10)}
+.work .link::after{background:var(--red)}
+.books{padding:var(--section) 0}
+.books+.about{padding-top:0}
+
+/* Wachlarz 12 okładek na całą szerokość paska */
+.fan-covers{flex:1 1 auto;min-width:0;overflow:hidden;padding-top:12px}
+.fan-label{flex:none}
+.fan-covers img{height:112px}
+.fan-covers img+img{margin-left:-14px}
+@media (max-width:1099px){.fan-covers img+img{margin-left:-34px}}
+@media (max-width:719px){.fan-covers img{height:80px}.fan-covers img+img{margin-left:-36px}}
+
+/* ===== Newsletter jako osobny pas, rekomendacje, artykuły (07.12) ===== */
+.nband{position:relative;isolation:isolate;margin:0 var(--gap);border-radius:var(--r-xl);background:var(--navy);color:#fff;padding:clamp(56px,8vw,96px) 0;overflow:hidden}
+.nband-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:40px 72px;align-items:center}
+.nband h2.nb-h{font-family:var(--head);font-size:clamp(38px,5vw,76px);font-weight:800;line-height:.92;letter-spacing:-.05em}
+.nband .nb-lead{font:500 clamp(18px,1.5vw,22px)/1.35 var(--text);color:var(--on-navy);margin-top:20px;max-width:30ch}
+.nband .news h2{display:none}
+.nband-orbit{position:absolute;left:-120px;bottom:-200px;width:520px;opacity:.16;z-index:-1}
+.nband-orbit circle{fill:none;stroke:#fff}
+@media (max-width:899px){.nband-grid{grid-template-columns:1fr}}
+.recs{padding:var(--section) 0 0}
+.qgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);margin-top:48px}
+.qcard{margin:0;display:flex;flex-direction:column;gap:24px;padding:clamp(28px,3vw,40px);border-radius:28px;background:#fff;box-shadow:var(--shadow)}
+.qcard:nth-child(2){background:var(--navy);color:#fff}
+.qcard:nth-child(2) figcaption span{color:var(--on-navy)}
+.q-mark{width:40px;height:30px;fill:var(--red)}
+.qcard blockquote{margin:0;font:600 clamp(20px,1.7vw,25px)/1.3 var(--text);letter-spacing:-.015em}
+.qcard figcaption{margin-top:auto;display:grid;gap:2px}
+.qcard figcaption strong{font:700 18px/1.2 var(--head)}
+.qcard figcaption span{font-size:15px;color:var(--muted)}
+@media (max-width:899px){.qgrid{grid-template-columns:1fr}}
+.hposts{padding:0 0 var(--section)}
+.hpgrid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:var(--gap);margin-top:48px}
+.hpost{display:flex;flex-direction:column;gap:14px;min-height:260px;padding:28px;border-radius:28px;background:#fff;box-shadow:var(--shadow);color:var(--navy);text-decoration:none;transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
+.hpost:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.hpost h3{font:700 clamp(22px,2vw,28px)/1.1 var(--head);letter-spacing:-.025em}
+.hp-cat{align-self:flex-start;font:600 12px/1 var(--text);letter-spacing:.06em;text-transform:uppercase;padding:7px 10px;border-radius:999px;background:var(--tint)}
+.hp-go{margin-top:auto;display:inline-flex;gap:8px;align-items:center;font-weight:600}
+.hp-go .icon{width:18px;height:18px;transition:transform .2s var(--ease)}
+.hpost:hover .hp-go .icon{transform:translateX(4px)}
+.hpost--feat{background:var(--red);color:#fff}
+.hpost--feat .hp-cat{background:rgba(255,255,255,.16)}
+@media (max-width:899px){.hpgrid{grid-template-columns:1fr}}
+.foot-news{display:grid;gap:12px;align-content:start}
+.foot-news h2{font:700 clamp(22px,2.05vw,30px)/1.08 var(--head);letter-spacing:-.025em}
+.foot-news p{color:var(--on-navy)}
+
+/* Odstęp między kolorowymi blokami (kontakt, stopka) */
+.foot{margin-top:calc(var(--gap) * 2.5)}
+
 /* ==========================================================================
    Podstrony trzeciak.pl
    Komponenty przeniesione do czystego CSS/JS (bez Reacta), wzorowane na:

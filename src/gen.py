@@ -22,6 +22,9 @@ foot = home[home.index('<footer class="foot"'):home.index('</footer>') + 9]
 foot = re.sub(r'(<a [^>]*?)href="#', r'\1href="/#', foot).replace('href="/#o-mnie"', 'href="/o-mnie/"').replace('href="/#ksiazki"', 'href="/ksiazki/"').replace('href="/#kontakt"', 'href="/kontakt/"')
 foot = foot.replace('href="/#marketing-polityczny"', 'href="/pracuj-ze-mna/marketing-polityczny/"').replace('href="/#personal-branding"', 'href="/pracuj-ze-mna/personal-branding/"')
 
+# Newsletter: na stronie głównej stoi w osobnym pasie, na podstronach wraca do stopki
+_ni = home.index('<section class="news" id="newsletter"'); NEWS = home[_ni:home.index('</section>', _ni) + 10]
+_fi = foot.index('<div class="foot-news">'); foot = foot[:_fi] + NEWS + foot[foot.index('</div>', foot.index('class="link"', _fi)) + 6:]
 ARROW = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>'
 CHECK = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>'
 ICONS = {
