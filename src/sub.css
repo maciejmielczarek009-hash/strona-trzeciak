@@ -105,7 +105,7 @@ a.mcard:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
 /* ---- Border Beam (Magic UI): światło biegnące po krawędzi wyróżnionej karty ---- */
 @property --beam{syntax:"<angle>";inherits:false;initial-value:0deg}
 .beam{position:relative}
-.beam::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--beam),transparent 0 75%,var(--red) 85%,#fff 90%,transparent 95%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;animation:beam 6s linear infinite}
+.beam::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--beam),transparent 0 78%,rgba(200,35,44,.55) 90%,var(--red) 96%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;animation:beam 6s linear infinite}
 @keyframes beam{to{--beam:360deg}}
 
 /* ---- Kroki współpracy ---- */
