@@ -119,8 +119,8 @@ def page(path, title, desc, body, ld=''):
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <meta name="theme-color" content="#F8F9FB">
-<link rel="preload" href="/design/fonts/gabarito-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/design/fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/public-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 {ld}
 </head>
