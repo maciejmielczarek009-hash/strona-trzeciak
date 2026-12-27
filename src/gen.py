@@ -148,3 +148,5 @@ def ldjson(obj):
 
 from pages import build
 build(globals())
+from migrate import build_migrated
+build_migrated(globals())
