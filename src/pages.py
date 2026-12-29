@@ -118,6 +118,18 @@ def build(g):
          ldjson({"@context": "https://schema.org", "@type": "Person", "name": "Sergiusz Trzeciak", "honorificPrefix": "dr", "jobTitle": "Konsultant polityczny", "alumniOf": ["London School of Economics", "University of Oxford", "Central European University", "Uniwersytet im. Adama Mickiewicza w Poznaniu"], "url": "https://trzeciak.pl/o-mnie/"}))
 
     # ================= USŁUGI =================
+    def detail_section(path):
+        # Szczegółowe oferty (pełne opisy ze starej strony) jako karty z linkami do podstron
+        from migrate import SERVICES, BYSLUG, first_text
+        cards = ''.join(f'<a class="bcard svc" href="{path}{sl}/" data-reveal style="--d:{i % 4}">{iclg(icn)}<h3>{e(BYSLUG[sl]["title"])}</h3><p>{e(first_text(BYSLUG[sl]["blocks"], 130))}</p><span class="bc-cta">Zobacz zakres {ARROW}</span></a>'
+                        for i, (sl, icn, _) in enumerate(SERVICES[path]))
+        return f'''<section class="sec" style="padding-top:0" aria-labelledby="det-h">
+  <div class="container">
+    <div class="sec-intro"><h2 class="sec-title" id="det-h" data-reveal>Szczegółowe oferty<span class="dot" aria-hidden="true"></span></h2><p data-reveal>Pełny zakres każdej formy współpracy: dla kogo, co zyskujesz i jak przebiega.</p></div>
+    <div class="shelf shelf--svc">{cards}</div>
+  </div>
+</section>'''
+
     def service(path, name, eyebrow, lead, img, alt, quote, who, offers, steps, bk, forma, cta_t, cta_p):
         whol = ''.join(f'<li data-reveal style="--d:{i}">{CHECK}<span>{w}</span></li>' for i, w in enumerate(who))
         cls = ['b-wide beam', 'b-narrow mcard--navy', 'b-narrow', 'b-wide']
@@ -168,6 +180,8 @@ def build(g):
   </div>
 </section>
 
+{detail_section(path)}
+
 {cta(cta_t, cta_p, forma)}'''
         page(path, f'{name}: doradztwo i szkolenia, dr Sergiusz Trzeciak', lead, body,
              ldjson({"@context": "https://schema.org", "@type": "Service", "name": name, "provider": {"@type": "Person", "name": "Sergiusz Trzeciak"}, "areaServed": "PL", "url": "https://trzeciak.pl" + path}))
@@ -215,10 +229,7 @@ def build(g):
     shelf = ''
     for i, (bid, img, t, d, kind) in enumerate(books):
         inner = f'{book(img, t, "Okładka: " + t, red=(i % 2 == 1))}<h3>{t}</h3><p>{d}</p>'
-        if kind == 'free':
-            shelf += f'<a class="bcard" id="{bid}" href="/kontakt/?forma=inne" data-reveal style="--d:{i % 4}">{inner}<span class="bc-cta bc-free">Poproś o darmowy PDF {ARROW}</span></a>'
-        else:
-            shelf += f'<article class="bcard" id="{bid}" data-reveal style="--d:{i % 4}">{inner}</article>'
+        shelf += f'<a class="bcard" id="{bid}" href="/ksiazki/{bid}/" data-reveal style="--d:{i % 4}">{inner}<span class="bc-cta{" bc-free" if kind == "free" else ""}">Zobacz książkę {ARROW}</span></a>'
     body = f'''<section class="ph">
   <div class="container">
     {crumbs(('Książki', None))}
@@ -258,112 +269,7 @@ def build(g):
     page('/ksiazki/', 'Książki: dr Sergiusz Trzeciak, 14 tytułów o kampaniach, wizerunku i karierze',
          '14 książek o personal brandingu, kampaniach wyborczych i karierze, sprzedanych w ponad 80 000 egzemplarzy. Drzewo kampanii wyborczej 2.0 i Mapa kariery.', body)
 
-    # ================= ARTYKUŁY =================
-    posts = [
-        ('pb', 'Personal branding', 'Jak wyznaczyć cele? Metoda SMART', '/artykuly/jak-wyznaczyc-cele-metoda-smart/', '16.10.2023', 3),
-        ('mp', 'Marketing polityczny', 'Public affairs: skuteczna komunikacja i obopólne korzyści', None, '', 0),
-        ('mp', 'Marketing polityczny', 'Ulotka wyborcza: jak zrobić ją dobrze?', None, '', 0),
-        ('mp', 'Marketing polityczny', 'Kampania bezpośrednia: spotkania publiczne z wyborcami', None, '', 0),
-        ('pb', 'Personal branding', 'Budowanie marki osobistej w 3 krokach', None, '', 0),
-        ('mp', 'Marketing polityczny', 'Jak zorganizować skuteczny sztab wyborczy?', None, '', 0),
-        ('kariera', 'Kariera', 'Zmiany są dobre, czyli nie bój się nowych kierunków na mapie kariery', None, '', 0),
-        ('pb', 'Personal branding', 'Wystąpienia publiczne: jak przygotować przemówienie?', None, '', 0),
-        ('mp', 'Marketing polityczny', 'Jak stworzyć dobre hasło wyborcze?', None, '', 0),
-        ('kariera', 'Kariera', 'Rozmowa kwalifikacyjna: najważniejsze zasady', None, '', 0),
-        ('pb', 'Personal branding', 'Czym jest marka osobista?', None, '', 0),
-        ('mp', 'Marketing polityczny', 'Jak dokonać analizy swojego elektoratu?', None, '', 0),
-        ('kariera', 'Kariera', 'Jak napisać CV?', None, '', 0),
-    ]
-    cnt = {k: sum(1 for p in posts if p[0] == k) for k in ('mp', 'pb', 'kariera')}
-    cards = ''
-    for i, (c, cn, t, h, d, m) in enumerate(posts):
-        cls = 'post post--feat' if i == 0 else 'post'
-        meta = f'<span>{d}</span><span aria-hidden="true">·</span><span>{m} min czytania</span>' if h else '<span>Tekst do przeniesienia ze starej strony</span>'
-        inner = f'<span class="cat{" cat--mp" if c == "mp" else ""}">{cn}</span><h3>{t}</h3><p class="meta">{meta}</p>'
-        cards += (f'<a class="{cls}" href="{h}" data-cat="{c}" data-reveal style="--d:{i % 3}">{inner}</a>' if h else
-                  f'<article class="{cls}" data-cat="{c}" data-reveal style="--d:{i % 3}">{inner}</article>')
-    body = f'''<section class="ph">
-  <div class="container">
-    {crumbs(('Artykuły', None))}
-    <div data-reveal>
-      <h1>Artykuły<span class="dot" aria-hidden="true"></span></h1>
-      <p class="ph-lead">Poradniki o marketingu politycznym, marce osobistej i karierze. Praktycznie, na przykładach z kampanii i z pracy z liderami.</p>
-    </div>
-  </div>
-</section>
-<section class="sec" style="padding-top:0" aria-label="Lista artykułów">
-  <div class="container">
-    <div class="filters" role="group" aria-label="Filtruj według tematu">
-      <button type="button" data-f="all" aria-pressed="true">Wszystkie<span>{len(posts)}</span></button>
-      <button type="button" data-f="mp" aria-pressed="false">Marketing polityczny<span>{cnt["mp"]}</span></button>
-      <button type="button" data-f="pb" aria-pressed="false">Personal branding<span>{cnt["pb"]}</span></button>
-      <button type="button" data-f="kariera" aria-pressed="false">Kariera<span>{cnt["kariera"]}</span></button>
-    </div>
-    <div class="posts">{cards}</div>
-  </div>
-</section>
-<section class="navy-block" data-theme="navy" aria-labelledby="nl-h">
-  <div class="container">
-    <div class="sec-intro" style="margin:0"><h2 class="sec-title" id="nl-h" data-reveal>Nowe teksty prosto na skrzynkę<span class="dot" aria-hidden="true"></span></h2><div data-reveal><p>Wybierz temat: marketing polityczny, personal branding albo kariera.</p><p style="margin-top:24px"><a class="btn btn--white mag" href="#newsletter">Zapisz się na newsletter</a></p></div></div>
-  </div>
-</section>'''
-    page('/artykuly/', 'Artykuły: marketing polityczny, personal branding, kariera. dr Sergiusz Trzeciak',
-         'Poradniki dr. Sergiusza Trzeciaka o kampaniach wyborczych, marce osobistej i karierze.', body)
-
-    # ================= ARTYKUŁ =================
-    toc = [('cele', 'Jakie mogą być cele?'), ('ambitne', 'Czy warto stawiać ambitne cele?'), ('porazka', 'Lęk przed porażką'), ('sukces', 'Sukces a szczęście'), ('smart', 'Metoda SMART')]
-    tocl = ''.join(f'<a href="#{a}">{b}</a>' for a, b in toc)
-    body = f'''<article>
-<header class="ph" style="padding-bottom:0">
-  <div class="container">
-    {crumbs(('Artykuły', '/artykuly/'), ('Metoda SMART', None))}
-    <div class="art-head" data-reveal>
-      <h1>Jak wyznaczyć cele? Metoda SMART<span class="dot" aria-hidden="true"></span></h1>
-      <p class="art-meta"><span>dr Sergiusz Trzeciak</span><time datetime="2023-10-16">16 października 2023</time><span>3 min czytania</span></p>
-    </div>
-    <figure class="art-cover" data-reveal style="--d:1"><img src="/img/ev_slp.webp" alt="Sergiusz Trzeciak prowadzi szkolenie w sali pełnej uczestników" fetchpriority="high"></figure>
-  </div>
-</header>
-<div class="container">
-  <div class="art-grid">
-    <nav class="toc" aria-label="Spis treści"><b>W tym tekście</b>{tocl}</nav>
-    <div class="prose">
-      <p class="lead">Zanim zaczniesz realizować cele, wyznacz je dobrze. Powinny być jasne, ambitne i realne, a przede wszystkim zapisane.</p>
-      <p class="note">Wersja pokazowa: streszczenie artykułu ze starej strony (fragment książki „PR w NGO”). Pełny tekst przeniesiemy przy migracji treści.</p>
-      <p>Plan zaczyna się od celu: zawodowego i życiowego. Dzielenie dużego celu na małe zadania pomaga utrzymać motywację, bo każde zamknięte zadanie daje poczucie postępu.</p>
-      <h2 id="cele">Jakie mogą być cele?</h2>
-      <p>Cele są tak różne, jak ludzie. Muszą jednak zgadzać się z Twoimi wartościami i poglądami. Sam odmawiałem ofert pracy, które do nich nie pasowały.</p>
-      <ul><li>według priorytetu: najważniejsze i poboczne,</li><li>według horyzontu czasu: krótkie, średnie i długie,</li><li>według tematu: rodzina, finanse, praca, rozwój osobisty.</li></ul>
-      <h2 id="ambitne">Czy warto stawiać ambitne cele?</h2>
-      <p>Tak. Duży cel, czyli myślenie w stylu „moonshot”, motywuje bardziej niż bezpieczny plan. Jeśli to za dużo, pomyśl, jak Twój cel zmieni otoczenie: miasto, firmę albo środowisko.</p>
-      <blockquote>Cel, którego nie zapiszesz, zostaje tylko życzeniem.</blockquote>
-      <h2 id="porazka">Lęk przed porażką</h2>
-      <p>Porażka też ma wartość: uczy i pokazuje, co poprawić. Firmy, które stawiają ambitne cele, z góry zakładają, że części z nich nie osiągną, i traktują to jako normalny koszt rozwoju.</p>
-      <h2 id="sukces">Sukces a szczęście</h2>
-      <p>Szczęście często prowadzi do sukcesu, ale nie zawsze działa to w drugą stronę. Warto nie skupiać się wyłącznie na sobie i doceniać drobne przyjemności po drodze.</p>
-      <h2 id="smart">Metoda SMART</h2>
-      <p>Dobrze wyznaczony cel spełnia pięć warunków:</p>
-      <div class="smart" aria-label="Pięć cech celu SMART">
-        <div><b>S</b><span>Konkretny</span></div><div><b>M</b><span>Mierzalny</span></div><div><b>A</b><span>Osiągalny</span></div><div><b>R</b><span>Istotny</span></div><div><b>T</b><span>Określony w czasie</span></div>
-      </div>
-      <p>Do tego cel powinien być elastyczny i sformułowany pozytywnie. Sprawdzaj go regularnie: raz w roku, co miesiąc, co tydzień, a najlepiej codziennie.</p>
-    </div>
-  </div>
-</div>
-</article>
-<div style="height:var(--section)"></div>
-<section class="sec sec--tint" aria-labelledby="rel-h">
-  <div class="container">
-    <div class="sec-intro"><h2 class="sec-title" id="rel-h">Czytaj dalej<span class="dot" aria-hidden="true"></span></h2><p><a class="link" href="/artykuly/">Wszystkie artykuły {ARROW}</a></p></div>
-    <div class="feat"><article class="feat-card" style="grid-column:1/-1;background:#fff">
-      <a href="/ksiazki/#pr-w-ngo" aria-label="PR w NGO">{book('cov_prngo', '', 'Okładka: PR w NGO')}</a>
-      <div><h3>PR w NGO. Jak poprzez markę osobistą zbudować markę organizacji?</h3><p>Ten tekst pochodzi z książki, którą możesz pobrać za darmo.</p><a class="btn btn--navy mag" href="/ksiazki/#pr-w-ngo">Zobacz książkę</a></div>
-    </article></div>
-  </div>
-</section>'''
-    page('/artykuly/jak-wyznaczyc-cele-metoda-smart/', 'Jak wyznaczyć cele? Metoda SMART. dr Sergiusz Trzeciak',
-         'Jak wyznaczać cele, które da się osiągnąć: rodzaje celów, ambitne plany, lęk przed porażką i metoda SMART.', body,
-         ldjson({"@context": "https://schema.org", "@type": "Article", "headline": "Jak wyznaczyć cele? Metoda SMART", "datePublished": "2023-10-16", "author": {"@type": "Person", "name": "Sergiusz Trzeciak"}}))
+    # Artykuły (lista i pełne teksty) generuje src/migrate.py ze starej strony.
 
     # ================= KONTAKT =================
     home = g['home']
